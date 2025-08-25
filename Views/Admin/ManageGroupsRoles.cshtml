@@ -1,0 +1,27 @@
+﻿@model List<ApplicationRoleManagement.Models.ApplicationGroup>
+@{
+    ViewData["Title"] = "Manage Groups and Roles";
+    var allRoles = ViewBag.Roles as List<ApplicationRoleManagement.Models.RoleModel>;
+}
+
+<h2>Manage Groups and Roles</h2>
+
+@foreach (var group in Model)
+{
+    <form asp-action="AssignRolesToGroup" method="post">
+        <h4>@group.Name</h4>
+        <input type="hidden" name="groupId" value="@group.Id" />
+        <div class="form-check">
+            @foreach (var role in allRoles)
+            {
+                <input type="checkbox" class="form-check-input" name="selectedRoles" value="@role.Id"
+                       @(group.Roles.Any(r => r.Id == role.Id) ? "checked" : "") />
+                <label class="form-check-label">@role.Name</label>
+
+                <br />
+            }
+        </div>
+        <button type="submit" class="btn btn-primary mt-2">Save Roles</button>
+    </form>
+    <hr />
+}

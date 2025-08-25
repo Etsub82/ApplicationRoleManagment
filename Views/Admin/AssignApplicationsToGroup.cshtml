@@ -1,0 +1,46 @@
+﻿@model List<ApplicationRoleManagement.Models.ApplicationModel>
+@{
+    ViewData["Title"] = "Assign Group to Applications";
+    var groups = ViewBag.Groups as List<ApplicationRoleManagement.Models.ApplicationGroup>;
+}
+
+<h2>Assign Group to Approved Applications</h2>
+
+<form asp-action="AssignGroupToApplications" method="post">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Application Name</th>
+                <th>Current Group</th>
+                <th>Assign Group</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var app in Model)
+        {
+            <tr>
+                <td>@app.Name</td>
+                <td>
+                    @{
+                        var currentGroup = groups?.FirstOrDefault(g => g.Id == app.GroupId);
+                    }
+                    @(currentGroup != null ? currentGroup.Name : "None")
+                </td>
+                <td>
+                    <select class="form-select" name="appGroupMapping[@app.Id]">
+                        <option value="">--Select Group--</option>
+                        @foreach (var group in groups)
+                        {
+                            var selected = app.GroupId == group.Id ? "selected" : "";
+                            <option value="@group.Id" selected="@(selected == "selected" ? "selected" : null)">
+                                @group.Name
+                            </option>
+                        }
+                    </select>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save Assignments</button>
+</form>

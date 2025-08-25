@@ -1,0 +1,37 @@
+﻿@model List<ApplicationRoleManagement.Models.RoleModel>
+@{
+    ViewData["Title"] = "Roles";
+    var groups = ViewBag.Groups as List<ApplicationRoleManagement.Models.ApplicationGroup>;
+}
+
+<h2>Roles</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Role Name</th>
+            <th>Assign To Group</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var role in Model)
+        {
+            <tr>
+                <td>@role.Name</td>
+                <td>
+                    <form asp-action="AssignRoles" method="get">
+                        <select name="groupId" class="form-select d-inline-block w-auto">
+                            <option value="">Select Group</option>
+                            @foreach (var group in groups)
+                            {
+                                <option value="@group.Id">@group.Name</option>
+                            }
+                        </select>
+                        <input type="hidden" name="roleId" value="@role.Id" />
+                        <button type="submit" class="btn btn-sm btn-primary">Assign</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

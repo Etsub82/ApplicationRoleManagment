@@ -1,0 +1,40 @@
+﻿@model List<ApplicationRoleManagement.Models.ApplicationGroup>
+
+<h2>Groups</h2>
+
+<p>
+    <a asp-controller="Admin" asp-action="CreateGroup" class="btn btn-primary">Create New Group</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Group Name</th>
+            <th>Applications</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Model)
+        {
+            <tr>
+                <td>@group.Name</td>
+                <td>
+                    @foreach (var app in group.Applications)
+                    {
+                        <span class="badge bg-success">@app.Name</span>
+                    }
+                </td>
+                <td>
+                    <a asp-controller="Admin" asp-action="AssignApplicationsToGroup" asp-route-groupId="@group.Id" class="btn btn-success btn-sm">
+                        Assign Applications
+                    </a>
+                    <form asp-controller="Admin" asp-action="DeleteGroup" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this group?');">
+                        <input type="hidden" name="id" value="@group.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

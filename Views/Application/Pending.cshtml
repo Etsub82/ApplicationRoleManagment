@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ApplicationRoleManagement.Models.ApplicationModel>
+
+<h2>Pending Applications</h2>
+
+<table class="table table-warning table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>App ID</th>
+            <th>App Key</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var app in Model)
+        {
+            <tr>
+                <td>@app.Name</td>
+                <td>@app.AppId</td>
+                <td>@app.AppKey</td>
+                <td>@app.Status</td>
+                <td>@app.CreatedAt</td>
+            </tr>
+        }
+    </tbody>
+</table>
